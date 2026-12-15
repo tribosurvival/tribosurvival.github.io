@@ -12,6 +12,8 @@
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0b2a17">
 <link rel="icon" href="img/icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&display=swap" rel="stylesheet">
 <style>
   :root{
     --verde:#0f4d29; --verde-esc:#0b2a17; --noite:#07130c; --lima:#8fd14f;
@@ -45,12 +47,28 @@
   .capa::before{content:"";position:absolute;inset:8% 6% 4%;background:radial-gradient(closest-side,rgba(255,138,31,.55),transparent);filter:blur(30px)}
   .livro{position:relative;width:min(370px,80vw);aspect-ratio:2/3;border-radius:6px 14px 14px 6px;overflow:hidden;
     box-shadow:-14px 0 0 -6px #0a1d10, 0 30px 60px rgba(0,0,0,.7), inset 0 0 0 1px rgba(255,255,255,.06);transform:rotate(-3deg)}
-  .livro img.fundo{width:100%;height:100%;object-fit:cover;display:block}
-  .livro .topo{position:absolute;left:0;right:0;top:0;padding:22px 18px 30px;text-align:center;
-    background:linear-gradient(#000 40%,transparent)}
-  .livro .topo img{width:84px}
-  .livro .topo h3{font-size:30px;line-height:1;font-weight:900;margin-top:6px;color:#fff;text-shadow:0 3px 0 #000}
-  .livro .topo h3 span{color:var(--amarelo);display:block;font-size:20px;letter-spacing:.08em}
+  .livro{background:#050505}
+  .livro img.fundo{position:absolute;left:0;right:0;bottom:0;top:30%;width:100%;height:70%;object-fit:cover;object-position:center 42%;display:block}
+  .livro .topo{position:absolute;left:0;right:0;top:0;height:37%;text-align:center;overflow:hidden;
+    background:radial-gradient(120% 90% at 50% 0%,#1d1d22 0%,#060607 70%);
+    -webkit-mask:linear-gradient(#000 80%,transparent);mask:linear-gradient(#000 80%,transparent)}
+  .livro .topo::before{content:"";position:absolute;inset:0;opacity:.18;
+    background:repeating-conic-gradient(from 0deg at 50% 120%,#f5c518 0 3deg,transparent 3deg 12deg)}
+  .livro .faixa{position:relative;display:flex;justify-content:space-between;align-items:center;
+    padding:12px 12px 0;font:900 9px/1 "Segoe UI",Arial,sans-serif;letter-spacing:.14em;color:#f5c518}
+  .livro .faixa img{width:30px;filter:drop-shadow(0 2px 0 #000)}
+  .livro .faixa b{background:#f5c518;color:#000;padding:3px 6px;border:2px solid #000;transform:skewX(-10deg)}
+  .livro .titulo{position:relative;perspective:260px;margin-top:4px}
+  .livro .titulo h3{font-family:"Bowlby One",Impact,"Arial Black",sans-serif;font-weight:400;
+    font-size:clamp(38px,12vw,56px);line-height:1;white-space:nowrap;letter-spacing:.02em;color:#ffd21f;
+    transform:rotateX(18deg) skewX(-8deg);transform-origin:50% 100%;
+    background:linear-gradient(#fff36b 0%,#ffd21f 45%,#ff8a1f 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+    -webkit-text-stroke:2px #000;paint-order:stroke fill;
+    filter:drop-shadow(1px 1px 0 #000) drop-shadow(1px 1px 0 #000) drop-shadow(1px 1px 0 #7a1d00) drop-shadow(1px 1px 0 #7a1d00) drop-shadow(2px 2px 0 #000) drop-shadow(0 8px 10px rgba(0,0,0,.8))}
+  .livro .titulo span{position:relative;display:inline-block;margin-top:4px;padding:4px 14px 5px;
+    font-family:"Bowlby One",Impact,"Arial Black",sans-serif;font-size:clamp(15px,4.6vw,20px);letter-spacing:.12em;color:#fff;
+    background:linear-gradient(#e0301e,#a3140a);border:2px solid #000;transform:skewX(-12deg) rotate(-2deg);
+    box-shadow:4px 4px 0 #000;text-shadow:2px 2px 0 #000}
   .livro .lombada{position:absolute;left:0;top:0;bottom:0;width:10px;background:linear-gradient(90deg,rgba(0,0,0,.6),transparent)}
   .gratis{position:absolute;right:-6px;bottom:28px;background:var(--amarelo);color:#111;font-weight:900;
     padding:10px 14px;border-radius:10px;transform:rotate(6deg);box-shadow:0 10px 24px rgba(0,0,0,.5);font-size:15px}
@@ -157,8 +175,8 @@
         <img class="fundo" src="img/ebook-capa.jpg" alt="Capa do e-book: o David com a mochila e uma lanterna">
         <div class="lombada"></div>
         <div class="topo">
-          <img src="img/logo.png" alt="">
-          <h3>15 DIAS<span>COM O DAVID</span></h3>
+          <div class="faixa"><img src="img/logo.png" alt=""><span>TRIBO SURVIVAL</span><b>Nº 1</b></div>
+          <div class="titulo"><h3>15 DIAS</h3><span>COM O DAVID</span></div>
         </div>
       </div>
       <div class="gratis">GRÁTIS</div>
